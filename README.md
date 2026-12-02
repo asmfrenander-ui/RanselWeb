@@ -6,6 +6,7 @@ Hjemmesiden for Ransel Logistik ApS på https://ransel.dk. Almindelig HTML, CSS 
 site/                  ← alt, der uploades til webhotellet (/public_html/)
 ├── index.html         ← hele siden (forside, ydelser, om os)
 ├── send.php           ← sender "Ring mig op"-formularen til info@ransel.dk
+├── kontakt.js         ← skjuler e-mail og telefon for robotter (se kommentar i filen)
 ├── .htaccess          ← sender gamle WordPress-adresser videre til forsiden
 └── img/               ← logo, favicon og fotos
 .github/workflows/

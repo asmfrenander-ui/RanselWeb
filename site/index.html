@@ -11,7 +11,7 @@
 <meta property="og:description" content="Lagerhotel, transport og rådgivning ved den dansk-tyske grænse.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Ransel Logistik ApS","description":"Lagerhotel, logistik, pluk og pak, transport og rådgivning","email":"info@ransel.dk","telephone":"+45 70 60 38 88","vatID":"DK35027645","url":"https://ransel.dk/","address":{"@type":"PostalAddress","streetAddress":"Aabenraavej 13-17","postalCode":"6340","addressLocality":"Kruså","addressCountry":"DK"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:00","closes":"15:00"}],"sameAs":["https://www.linkedin.com/company/ransel-aps/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Ransel Logistik ApS","description":"Lagerhotel, logistik, pluk og pak, transport og rådgivning","vatID":"DK35027645","url":"https://ransel.dk/","address":{"@type":"PostalAddress","streetAddress":"Aabenraavej 13-17","postalCode":"6340","addressLocality":"Kruså","addressCountry":"DK"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:00","closes":"15:00"}],"sameAs":["https://www.linkedin.com/company/ransel-aps/"]}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -210,7 +210,9 @@ footer{border-top:1.5px solid var(--ink);padding-block:48px 32px;font-size:.92re
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;font-family:var(--mono)}
 @media (max-width:760px){.foot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.label{transition:transform .4s ease}.label:hover{transform:rotate(0)}}
+.kbeskyt{color:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 </style>
+<script src="kontakt.js" defer></script>
 </head>
 <body>
 
@@ -395,8 +397,8 @@ footer{border-top:1.5px solid var(--ink);padding-block:48px 32px;font-size:.92re
         <h2>Ønsker du en uforpligtende snak?</h2>
         <p class="lead">Udfyld formularen med navn og telefonnummer, så ringer vi dig op hurtigst muligt.</p>
         <div class="direct">
-          <span class="k">Telefon</span><span>+45 70 60 38 88</span>
-          <span class="k">E-mail</span><span>info@ransel.dk</span>
+          <span class="k">Telefon</span><span><a class="kbeskyt" role="button" tabindex="0" data-type="tel" data-k="ODg4MzA2MDc1NCs=" data-v="ODggODMgMDYgMDcgNTQr">Vis telefonnummer</a></span>
+          <span class="k">E-mail</span><span><a class="kbeskyt" role="button" tabindex="0" data-type="mail" data-k="a2QubGVzbmFyQG9mbmk=">Vis e-mail</a></span>
           <span class="k">Åbningstider</span><span>Man–tors 8.00–16.00 · Fre 8.00–15.00</span>
         </div>
       </div>
@@ -419,7 +421,7 @@ footer{border-top:1.5px solid var(--ink);padding-block:48px 32px;font-size:.92re
         <p style="color:var(--muted);margin-top:14px;max-width:34ch">Lagerhotel, transport og rådgivning fra Kiskelund og Padborg ved den dansk-tyske grænse.</p>
       </div>
       <div><h4>Navigation</h4><ul><li><a href="#ydelser">Ydelser</a></li><li><a href="#om-os">Om os</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="https://www.linkedin.com/company/ransel-aps/">LinkedIn</a></li></ul></div>
-      <div><h4>Find os</h4><ul><li>Aabenraavej 13–17, 6340 Kruså</li><li>+45 70 60 38 88</li><li>info@ransel.dk</li><li>CVR 35027645</li></ul></div>
+      <div><h4>Find os</h4><ul><li>Aabenraavej 13–17, 6340 Kruså</li><li><a class="kbeskyt" role="button" tabindex="0" data-type="tel" data-k="ODg4MzA2MDc1NCs=" data-v="ODggODMgMDYgMDcgNTQr">Vis telefonnummer</a></li><li><a class="kbeskyt" role="button" tabindex="0" data-type="mail" data-k="a2QubGVzbmFyQG9mbmk=">Vis e-mail</a></li><li>CVR 35027645</li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Ransel Logistik ApS. Alle rettigheder forbeholdes.</span><a href="#top">Til toppen ↑</a></div>
   </div>
@@ -444,7 +446,7 @@ document.getElementById('cb-form').addEventListener('submit',async e=>{
     const r=await fetch('send.php',{method:'POST',body:new FormData(f)});
     if(!r.ok)throw 0;
     const fn=n.value.trim().split(' ')[0];f.reset();m.className='ok';m.textContent='Tak, '+fn+'. Vi ringer dig op hurtigst muligt.';
-  }catch(_){m.className='note';m.textContent='Beskeden kunne ikke sendes. Ring til os på +45 70 60 38 88 eller skriv til info@ransel.dk.'}
+  }catch(_){m.className='note';const k=window.ranselKontakt?ranselKontakt():{};m.textContent='Beskeden kunne ikke sendes. Ring til os på '+(k.tel||'telefonnummeret nedenfor')+(k.mail?' eller skriv til '+k.mail:'')+'.'}
   finally{btn.disabled=false}
 });
 </script>
