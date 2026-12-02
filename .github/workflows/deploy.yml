@@ -30,7 +30,21 @@ jobs:
           ref: main
 
       - name: Upload via FTP
+        id: upload
         if: ${{ env.FTP_SERVER != '' }}
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./site/
+          server-dir: ${{ vars.FTP_SERVER_DIR || '/public_html/' }}
+
+      # Simply.com lukker af og til forbindelsen, når en ny mappe oprettes. Et nyt forsøg klarer det.
+      - name: Upload via FTP (nyt forsøg)
+        if: ${{ env.FTP_SERVER != '' && steps.upload.outcome == 'failure' }}
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}

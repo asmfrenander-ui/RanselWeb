@@ -1,36 +1,31 @@
 # RanselWeb
 
-Ny hjemmeside til Ransel Logistik ApS. Almindelig HTML, CSS og JavaScript uden byggetrin.
+Hjemmesiden for Ransel Logistik ApS på https://ransel.dk. Almindelig HTML, CSS og JavaScript uden byggetrin.
 
 ```
-site/                  ← alt, der uploades til webhotellet
+site/                  ← alt, der uploades til webhotellet (/public_html/)
 ├── index.html         ← hele siden (forside, ydelser, om os)
 ├── send.php           ← sender "Ring mig op"-formularen til info@ransel.dk
+├── .htaccess          ← sender gamle WordPress-adresser videre til forsiden
 └── img/               ← logo, favicon og fotos
 .github/workflows/
 ├── deploy.yml         ← uploader site/ via FTP ved hver ændring på main
-└── hent-billeder.yml  ← henter fotos fra den gamle side (køres én gang)
+└── hent-billeder.yml  ← henter fotos fra den gamle side (allerede kørt)
 ```
-
-## Opsætning (én gang)
-
-1. **FTP-oplysninger:** Gå til *Settings → Secrets and variables → Actions*.
-   Under fanen **Secrets** oprettes `FTP_SERVER`, `FTP_USERNAME` og `FTP_PASSWORD`.
-2. **Mappe på serveren (valgfrit):** Under fanen **Variables** kan `FTP_SERVER_DIR` sættes.
-   Standard er `/public_html/nyt/`, så siden først lægges i en testmappe (ransel.dk/nyt).
-   Hvis webhotellet ikke understøtter krypteret FTP, sættes `FTP_PROTOCOL` til `ftp`.
-3. **Billeder:** Gå til *Actions → Hent billeder → Run workflow*.
-   Fotos hentes i høj kvalitet fra den nuværende ransel.dk og gemmes i `site/img`.
-   Når det er færdigt, starter en upload automatisk.
 
 ## Daglig brug
 
-Ret filer i `site/` og gem dem på `main`. GitHub uploader ændringerne automatisk.
+Ret filer i `site/` og gem dem på `main`. GitHub uploader ændringerne automatisk til `/public_html/`.
 Under fanen **Actions** kan du følge med. Kun ændrede filer uploades.
+Starter uploaden ikke af sig selv, så kør *Actions → Deploy → Run workflow*.
 
-## Før siden erstatter WordPress
+## Opsætning
 
-- Tjek siden på ransel.dk/nyt og test kontaktformularen.
-- Tag en fuld backup af WordPress (filer og database).
-- Sæt derefter `FTP_SERVER_DIR` til rodmappen, fx `/public_html/`.
-  Bemærk, at WordPress' egen `index.php` kan have forrang for `index.html`. Den skal flyttes eller slettes.
+- **Secrets** (*Settings → Secrets and variables → Actions → Secrets*): `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
+- **Variables** (valgfrit): `FTP_SERVER_DIR` (standard `/public_html/`) og `FTP_PROTOCOL` (standard `ftps`).
+
+## Den gamle WordPress-side
+
+WordPress blev 2. december 2026 flyttet til `/wordpress-gammel/` på webhotellet. Mappen ligger uden for
+`public_html` og kan ikke ses fra nettet. Den gamle database ligger stadig hos Simply.com.
+Begge dele kan slettes, når den nye side har kørt et stykke tid uden problemer.
