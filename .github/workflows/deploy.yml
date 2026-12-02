@@ -38,4 +38,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           local-dir: ./site/
-          server-dir: ${{ vars.FTP_SERVER_DIR || '/public_html/nyt/' }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || '/public_html/' }}
