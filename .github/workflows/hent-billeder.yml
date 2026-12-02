@@ -1,0 +1,51 @@
+# Kør én gang manuelt: henter de originale fotos fra den nuværende ransel.dk,
+# laver web-optimerede udgaver (JPG + WebP) og gemmer dem i site/img.
+name: Hent billeder
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  billeder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Hent og konverter
+        run: |
+          pip install pillow
+          python - <<'PY'
+          import io, urllib.request
+          from PIL import Image
+          base = "https://ransel.dk/wp-content/uploads/2022/10/"
+          billeder = {"lager": "MG_0071-1.jpg", "pluk": "MG_0038-1.jpg",
+                      "emballage": "MG_0147-1.jpg", "reol": "MG_0029-1.jpg"}
+          for navn, fil in billeder.items():
+              req = urllib.request.Request(base + fil, headers={"User-Agent": "Mozilla/5.0"})
+              im = Image.open(io.BytesIO(urllib.request.urlopen(req).read())).convert("RGB")
+              for bredde, suffix in ((1600, ""), (640, "-640")):
+                  h = round(im.height * bredde / im.width)
+                  r = im.resize((bredde, h), Image.LANCZOS)
+                  r.save(f"site/img/{navn}{suffix}.webp", "WEBP", quality=76, method=6)
+                  if not suffix:
+                      r.save(f"site/img/{navn}.jpg", "JPEG", quality=80, optimize=True, progressive=True)
+              print("ok", navn)
+          PY
+
+      - name: Lav favicon ud fra logoet
+        run: sed 's/viewBox="0 0 1047 213"/viewBox="0 0 213 213"/' site/img/ransel-logo.svg > site/img/favicon.svg
+
+      - name: Gem i repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/img
+          git diff --cached --quiet || git commit -m "Tilføj web-optimerede billeder"
+          git push

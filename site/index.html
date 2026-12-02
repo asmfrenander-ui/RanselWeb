@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ransel Logistik – logistik i den rigtige retning</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#81bc26">
+<meta name="description" content="Ransel Logistik ApS: lagerhotel på 6.500 m² i Kiskelund og Padborg, pluk og pak, palle- og pakketransport samt rådgivning og benchmarking.">
+<meta property="og:title" content="Ransel Logistik – logistik i den rigtige retning">
+<meta property="og:description" content="Lagerhotel, transport og rådgivning ved den dansk-tyske grænse.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Ransel Logistik ApS","description":"Lagerhotel, logistik, pluk og pak, transport og rådgivning","email":"info@ransel.dk","telephone":"+45 70 60 38 88","vatID":"DK35027645","url":"https://ransel.dk/","address":{"@type":"PostalAddress","streetAddress":"Aabenraavej 13-17","postalCode":"6340","addressLocality":"Kruså","addressCountry":"DK"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:00","closes":"15:00"}],"sameAs":["https://www.linkedin.com/company/ransel-aps/"]}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: lagerhal-rytme — fuld-bredde bånd, et forsendelseslabel som hero-blikfang, ydelser som hylde-moduler */
+:root{
+  --bg:#f3f5f1; --surface:#ffffff; --ink:#15231c; --muted:#56655c; --line:#d6ddd5;
+  --green:#81bc26; --green-ink:#3f7a0c; --deep:#1b2e24; --deep-fg:#e9f0e6;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101814; --surface:#17221c; --ink:#e6ede3; --muted:#9fb0a4; --line:#2a3a31;
+  --green:#86c637; --green-ink:#9fd85a; --deep:#0b120e; --deep-fg:#e6ede3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101814; --surface:#17221c; --ink:#e6ede3; --muted:#9fb0a4; --line:#2a3a31;
+  --green:#86c637; --green-ink:#9fd85a; --deep:#0b120e; --deep-fg:#e6ede3; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink)}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo-img{display:block;height:40px;width:auto;border-radius:3px}
+.logo-sub{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.2;max-width:6.5em}
+@media (max-width:420px){.logo-sub{display:none}.logo-img{height:34px}}
+.links{display:flex;gap:28px;font-weight:500;font-size:.95rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font-family:var(--body)}
+.btn-primary{background:var(--green);color:#10200a}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media (max-width:760px){.links{display:none}.nav .btn{padding:10px 16px}}
+
+/* Hero */
+.hero{padding-block:72px 48px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:850;font-stretch:118%;letter-spacing:-.01em;margin-top:14px}
+.hero h1 .arrow{color:var(--green)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:52ch;margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* Forsendelseslabel */
+.label{background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;font-family:var(--mono);font-size:.82rem;box-shadow:10px 10px 0 var(--green);transform:rotate(1.2deg);max-width:420px;justify-self:end;width:100%}
+.label>div{padding:14px 18px;border-bottom:1.5px solid var(--ink)}
+.label>div:last-child{border-bottom:0}
+.label .k{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.label .v{font-size:1rem;color:var(--ink);font-weight:500}
+.label .big{font-family:var(--display);font-stretch:120%;font-weight:900;font-size:2.6rem;line-height:1}
+.label .row{display:grid;grid-template-columns:1fr 1fr}
+.label .row>div{padding:14px 18px}
+.label .row>div+div{border-left:1.5px solid var(--ink)}
+.label .row{padding:0}
+.barcode{height:54px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 14px,var(--ink) 14px 17px,transparent 17px 18px)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.label{justify-self:start;transform:none}}
+
+/* Foto */
+.hero-photo{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:21/8;max-width:100%;background:var(--deep)}
+.hero-photo picture,.gal picture,.feature picture{display:contents}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.hero-photo figcaption,.gal figcaption{position:absolute;left:14px;bottom:14px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:var(--surface);color:var(--ink);padding:6px 10px;border-radius:4px}
+@media (max-width:640px){.hero-photo{aspect-ratio:4/3}}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--deep)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.gal{grid-template-columns:1fr}}
+/* Ydelser */
+section{padding-block:80px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.section-head h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;font-stretch:112%;margin-top:10px}
+.section-head p{color:var(--muted);max-width:44ch}
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.svc{padding:28px 28px 32px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.svc:nth-child(3n+2),.svc:nth-child(3n+3){padding-left:28px;border-left:1px solid var(--line)}
+.svc svg{width:28px;height:28px;stroke:var(--green-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.svc h3{font-size:1.2rem;font-weight:700;font-stretch:105%}
+.svc p{color:var(--muted);font-size:.95rem;margin-top:6px}
+@media (max-width:900px){.services{grid-template-columns:1fr 1fr}.svc:nth-child(n){padding-left:0;border-left:0}.svc:nth-child(2n){padding-left:24px;border-left:1px solid var(--line)}}
+@media (max-width:560px){.services{grid-template-columns:1fr}.svc:nth-child(n){padding-left:0;border-left:0;padding-right:0}}
+
+/* Kompetencer */
+.band{background:var(--deep);color:var(--deep-fg)}
+.band .eyebrow{color:var(--green)}
+.band .muted{color:color-mix(in srgb,var(--deep-fg) 70%,transparent)}
+.comp-intro{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+.comp-intro h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;font-stretch:112%;margin-top:10px}
+.comp-intro p{font-size:1.08rem;max-width:62ch}
+.stat{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px}
+.stat b{display:block;font-family:var(--display);font-stretch:120%;font-weight:900;font-size:2.4rem;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.comp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.comp article{border:1px solid color-mix(in srgb,var(--deep-fg) 18%,transparent);border-radius:10px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.comp h3{font-size:1.35rem;font-weight:750;font-stretch:108%}
+.comp .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+@media (max-width:860px){.comp-intro,.comp{grid-template-columns:1fr}.comp-intro{gap:20px}}
+
+/* Kontakt */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;font-stretch:112%;margin-top:10px}
+.contact .lead{margin-top:16px}
+form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;display:grid;gap:16px}
+label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+input{font:inherit;padding:13px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--green)}
+.note{font-size:.85rem;color:var(--muted)}
+.ok{font-size:.95rem;color:var(--green-ink);font-weight:600}
+.direct{margin-top:32px;display:grid;gap:4px;font-family:var(--mono);font-size:.95rem}
+.direct .k{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+@media (max-width:860px){.contact{grid-template-columns:1fr;gap:32px}}
+
+
+/* Undersider */
+.more{font-weight:600;color:var(--green-ink);text-decoration:none}
+.more:hover{text-decoration:underline}
+.page-hero{padding-block:72px 40px;display:grid;gap:18px}
+.page-hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:850;font-stretch:118%}
+.page-hero .lead{margin-top:0;max-width:62ch}
+.feature-list{display:grid;gap:56px;padding-block:24px 80px}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.feature.flip figure{order:2}
+.feature figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--deep);max-width:100%}
+.feature img{width:100%;height:100%;object-fit:cover;display:block}
+.feature h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;font-stretch:110%;margin:10px 0 14px}
+.feature p{color:var(--muted);max-width:56ch}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.ticks li{display:flex;gap:10px;align-items:baseline}
+.ticks li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--green);transform:translateY(-1px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo article{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:28px;display:grid;gap:8px;align-content:start}
+.duo h3{font-size:1.35rem;font-weight:750;font-stretch:108%}
+.duo p{color:var(--muted)}
+@media (max-width:820px){.feature,.duo{grid-template-columns:1fr;gap:24px}.feature.flip figure{order:0}}
+
+.process{background:var(--surface);border-block:1px solid var(--line)}
+.gantt{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.g-scale,.g-row{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:24px;align-items:center}
+.g-scale{padding-block:10px;border-bottom:1px solid var(--line)}
+.weeks{display:grid;grid-template-columns:repeat(15,1fr);font-family:var(--mono);font-size:.7rem;color:var(--muted);font-style:normal}
+.weeks i{font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
+.g-row{padding-block:18px;border-bottom:1px solid var(--line);grid-template-areas:"head track" "list list"}
+.g-head{grid-area:head;display:flex;gap:14px;align-items:center}
+.g-n{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:.8rem}
+.g-head h3{font-size:1.15rem;font-weight:700;font-stretch:105%}
+.g-w{font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.06em}
+.g-track{grid-area:track;display:grid;grid-template-columns:repeat(15,1fr);height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/15));border-radius:3px}
+.g-bar{grid-column:var(--s)/var(--e);background:var(--green);border-radius:4px}
+.g-bar.open{background:linear-gradient(90deg,var(--green) 40%,transparent)}
+.g-row ul{grid-area:list;margin:12px 0 0 44px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px}
+.g-row li{font-size:.88rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+@media (max-width:760px){.g-scale{display:none}.g-row{grid-template-columns:1fr;grid-template-areas:"head" "track" "list";gap:12px}.g-row ul{margin-left:0}}
+
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start;padding-block:16px 40px}
+.about-text{display:grid;gap:18px;max-width:64ch}
+.about-text h2{font-size:1.8rem;font-weight:800;font-stretch:110%;margin-top:14px}
+.about-text p{color:var(--muted)}
+.about-text .pull{color:var(--ink);font-family:var(--display);font-weight:700;font-stretch:108%;font-size:1.35rem;line-height:1.3;border-left:4px solid var(--green);padding-left:18px;margin-top:8px}
+.growth{background:var(--surface);border:1.5px solid var(--ink);border-radius:10px;padding:24px;display:grid;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 90px)}
+.gr-row{display:grid;grid-template-columns:86px 1fr 52px;gap:12px;align-items:center}
+.gr-lbl b{display:block;font-family:var(--mono);font-size:.95rem}
+.gr-lbl span{font-size:.8rem;color:var(--muted)}
+.gr-track{display:flex;height:26px;background:var(--bg);border-radius:4px;overflow:hidden}
+.gr-bar{width:calc(var(--v)/6500*100%);background:var(--green-ink)}
+.gr-bar.add{background:var(--green)}
+.gr-val{font-family:var(--mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:860px){.about{grid-template-columns:1fr}.growth{position:static}}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.team article{flex-direction:column;align-items:flex-start}
+@media (max-width:1000px){.team{grid-template-columns:repeat(2,1fr)}.team article{flex-direction:row;align-items:center}}
+.team article{display:flex;gap:16px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.avatar{flex:none;width:56px;height:56px;border-radius:12px;background:var(--deep);color:var(--green);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-stretch:115%;font-size:1.1rem}
+.team h3{font-size:1.1rem;font-weight:700}
+.team p{color:var(--muted);font-size:.92rem}
+.role{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink)}
+@media (max-width:600px){.team{grid-template-columns:1fr}}
+/* Footer */
+footer{border-top:1.5px solid var(--ink);padding-block:48px 32px;font-size:.92rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:40px}
+.foot h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:500}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a{text-decoration:none}.foot a:hover{color:var(--green-ink)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;font-family:var(--mono)}
+@media (max-width:760px){.foot{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.label{transition:transform .4s ease}.label:hover{transform:rotate(0)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#forside" aria-label="Ransel Logistik – forside">
+      <img class="logo-img" src="img/ransel-logo.svg" alt="Ransel" width="197" height="40" fetchpriority="high">
+      <span class="logo-sub">Logistik ApS</span>
+    </a>
+    <nav class="links" aria-label="Hovedmenu">
+      <a href="#forside" data-nav="forside">Forside</a>
+      <a href="#ydelser" data-nav="ydelser">Ydelser</a>
+      <a href="#om-os" data-nav="om-os">Om os</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-primary" href="#kontakt">Kontakt os</a>
+  </div>
+</header>
+
+<main id="top">
+  <div data-view="forside">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Lagerhotel · Transport · Optimering</span>
+        <h1>Logistik i den rigtige retning<span class="arrow">&nbsp;→</span></h1>
+        <p class="lead">Ransel Logistik ApS samler lager, transport og rådgivning ét sted. Fra vores lagre i Kiskelund og Padborg håndterer vi jeres gods og finder løsninger, der sparer tid og penge.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#ydelser">Se vores ydelser</a>
+          <a class="btn btn-ghost" href="#kontakt">Book en uforpligtende snak</a>
+        </div>
+      </div>
+
+      <div class="label" aria-label="Nøgletal om Ransel Logistik">
+        <div><span class="k">Afsender</span><div class="v">Ransel Logistik ApS</div></div>
+        <div class="row"><div><span class="k">Lagerhotel</span><div class="big">6.500<span style="font-size:1.1rem"> m²</span></div></div><div><span class="k">Lagre</span><div class="v">Kiskelund<br>&amp; Padborg</div></div></div>
+        <div class="row"><div><span class="k">Transport</span><div class="v">Palle &amp; pakke</div></div><div><span class="k">Grænse DK/DE</span><div class="v">Lige ved siden af</div></div></div>
+        <div><div class="barcode" aria-hidden="true"></div><span class="k">CVR 35027645</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap"><figure class="hero-photo"><picture><source type="image/webp" srcset="img/lager-640.webp 640w, img/lager.webp 1600w" sizes="(max-width:1200px) 100vw, 1160px"><img src="img/lager.jpg" alt="Pallereoler med varer og en truck i Ransels lagerhotel" width="1008" height="672" decoding="async" fetchpriority="high"></picture><figcaption>Fra vores lagerhotel</figcaption></figure></div>
+
+  <section id="ydelser-kort">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Ydelser</span><h2>Det hjælper vi med</h2></div>
+        <div style="display:grid;gap:14px;justify-items:start"><p>Seks områder, hvor vi kan gøre en forskel for jeres forsyningskæde, fra den første analyse til den daglige drift.</p><a class="more" href="#ydelser">Se alle ydelser og vores fremgangsmåde →</a></div>
+      </div>
+      <div class="services">
+        <div class="svc"><svg viewBox="0 0 24 24"><path d="M8 13l3 3 5-5"/><path d="M3 12l4-4 3 1 3-3 4 1 4 4-4 5-3 2-5-1z"/></svg><div><h3>Rådgivning</h3><p>Sparring om lager, transport og emballering med udgangspunkt i jeres behov.</p></div></div>
+        <div class="svc"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><div><h3>Logistiske løsninger</h3><p>Lagerhotel, pluk og pak samt palle- og pakketransport via vores partnere.</p></div></div>
+        <div class="svc"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><h3>Benchmarking</h3><p>Vi sammenligner jeres transport- og logistikpriser med markedet.</p></div></div>
+        <div class="svc"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><div><h3>Support</h3><p>Fast kontaktperson og hurtig hjælp, når der opstår spørgsmål i hverdagen.</p></div></div>
+        <div class="svc"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div><h3>Effektivisering</h3><p>Vi finder flaskehalse og gør processerne enklere og billigere.</p></div></div>
+        <div class="svc"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M8 17h6"/></svg><div><h3>Projektforløb</h3><p>Afgrænsede projekter med klare mål, tidsplan og opfølgning.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="kompetencer">
+    <div class="wrap">
+      <div class="comp-intro">
+        <div><span class="eyebrow">Vores kernekompetencer</span><h2>Logistik &amp; lagerhotel</h2></div>
+        <div>
+          <p>Vores kerneydelser er lager, logistik og optimering. Vi har et lagerhotel på 6.500 m² i Sønderjylland og logistikaftaler med flere forskellige partnere inden for både palle- og pakketransport.</p>
+          <p class="muted" style="margin-top:14px">Når vi optimerer, udarbejder vi de bedste løsninger inden for logistik, transport og eventuelt emballering. Det skaber forbedringer og besparelser, der er tilpasset netop jeres vækst, strategi og værdigrundlag.</p>
+          <div class="stat">
+            <div><b>6.500 m²</b><span>Lagerhotel</span></div>
+            <div><b>2</b><span>Transportformer: palle &amp; pakke</span></div>
+          </div>
+          <a class="more" href="#om-os" style="margin-top:24px;display:inline-block;color:var(--green)">Læs mere om Ransel →</a>
+        </div>
+      </div>
+      <div class="comp">
+        <article><span class="tag">Supplerende ydelse</span><h3>Rådgivning</h3><p class="muted">Som supplement tilbyder Ransel rådgivning i forbindelse med benchmarking af transport og andre logistikydelser.</p></article>
+        <article><span class="tag">Lager</span><h3>Pluk &amp; pak</h3><p class="muted">Vi plukker og pakker fra både hele paller og enkelte kasser, som fordeles i vores store reolsystem. Vi tilbyder miljøbevidste og prisvenlige emballageløsninger og har alt det udstyr, der skal til for at sikre netop dit gods.</p></article>
+        <article><span class="tag">Forbedring</span><h3>Optimering</h3><p class="muted">Uanset hvilken løsning du søger inden for vores område, kan Ransel ApS og Ransel Logistik hjælpe med at optimere netop din virksomhed.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="hverdag">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Hverdagen hos Ransel</span><h2>Få et indblik i vores hverdag</h2></div></div>
+      <div class="gal">
+        <figure><picture><source type="image/webp" srcset="img/pluk-640.webp 640w, img/pluk.webp 1600w" sizes="(max-width:760px) 100vw, 380px"><img src="img/pluk.jpg" alt="Medarbejder plukker små dele fra blå reolkasser" width="1008" height="672" decoding="async" loading="lazy"></picture><figcaption>Pluk &amp; pak</figcaption></figure>
+        <figure><picture><source type="image/webp" srcset="img/emballage-640.webp 640w, img/emballage.webp 1600w" sizes="(max-width:760px) 100vw, 380px"><img src="img/emballage.jpg" alt="Palle bliver viklet i strækfilm i en wrapmaskine" width="1008" height="672" decoding="async" loading="lazy"></picture><figcaption>Emballering</figcaption></figure>
+        <figure><picture><source type="image/webp" srcset="img/reol-640.webp 640w, img/reol.webp 1600w" sizes="(max-width:760px) 100vw, 380px"><img src="img/reol.jpg" alt="Gang mellem reol 33 og 34 med kasser på hylderne" width="1008" height="672" decoding="async" loading="lazy"></picture><figcaption>Reolsystem</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /forside -->
+
+  <div data-view="ydelser" hidden>
+    <div class="wrap page-hero">
+      <span class="eyebrow">Ydelser</span>
+      <h1>Lager, logistik og optimering</h1>
+      <p class="lead">Vi har 6.500 m² lagerhotel i Sønderjylland og logistikaftaler med flere partnere inden for palle- og pakketransport. Når vi optimerer, finder vi de bedste løsninger inden for logistik, transport og emballering, tilpasset netop jeres vækst, strategi og værdigrundlag.</p>
+    </div>
+
+    <div class="wrap feature-list">
+      <article class="feature">
+        <figure><picture><source type="image/webp" srcset="img/lager-640.webp 640w, img/lager.webp 1600w" sizes="(max-width:820px) 100vw, 600px"><img src="img/lager.jpg" alt="Pallereoler med varer og en truck på lageret" width="1008" height="672" decoding="async" loading="lazy"></picture></figure>
+        <div><span class="eyebrow">Kerneydelse</span><h2>Logistik &amp; lagerhotel</h2>
+          <p>Vi opbevarer jeres varer i vores lagerhotel på i alt 6.500 m² fordelt på Kiskelund og Padborg. Gennem vores partnere sender vi både paller og pakker videre, så I har ét sted at gå til.</p>
+          <ul class="ticks"><li>Lagerhotel på 6.500 m²</li><li>Palle- og pakketransport via faste partnere</li><li>Tæt på grænsen til Tyskland</li></ul></div>
+      </article>
+      <article class="feature flip">
+        <figure><picture><source type="image/webp" srcset="img/pluk-640.webp 640w, img/pluk.webp 1600w" sizes="(max-width:820px) 100vw, 600px"><img src="img/pluk.jpg" alt="Medarbejder plukker dele fra blå reolkasser" width="1008" height="672" decoding="async" loading="lazy"></picture></figure>
+        <div><span class="eyebrow">Lager</span><h2>Pluk &amp; pak</h2>
+          <p>Vi plukker og pakker fra både hele paller og enkelte kasser, som fordeles i vores store reolsystem. Vi tilbyder miljøbevidste og prisvenlige emballageløsninger og har alt det udstyr, der skal til for at sikre netop dit gods.</p>
+          <ul class="ticks"><li>Pluk fra hele paller og enkeltkasser</li><li>Miljøbevidst emballage</li><li>Wrapning og sikring af gods</li></ul></div>
+      </article>
+      <div class="duo">
+        <article><span class="eyebrow">Supplerende ydelse</span><h3>Rådgivning &amp; benchmarking</h3><p>Vi rådgiver om transport og andre logistikydelser og sammenligner jeres nuværende priser og aftaler med markedet.</p></article>
+        <article><span class="eyebrow">Forbedring</span><h3>Optimering</h3><p>Uanset hvilken løsning du søger inden for vores område, kan Ransel ApS og Ransel Logistik hjælpe med at optimere netop din virksomhed.</p></article>
+      </div>
+    </div>
+
+    <section class="process">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Fremgangsmåde</span><h2>Sådan forløber et rådgivnings- og optimeringsprojekt</h2></div><p>Et typisk forløb tager omkring 14 uger fra første gennemgang til opfølgning. Tidsplanen tilpasses jeres opgave.</p></div>
+        <div class="gantt" role="list">
+          <div class="g-scale" aria-hidden="true"><span></span><div class="weeks"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>+</i></div></div>
+          <div class="g-row" role="listitem" style="--s:1;--e:3"><div class="g-head"><span class="g-n">1</span><div><h3>Præanalyse</h3><span class="g-w">Uge 1–2</span></div></div><div class="g-track"><div class="g-bar"></div></div><ul><li>Gennemgang af virksomhedens nuværende opsætning</li><li>Overordnet identifikation af indsatsområder</li><li>Præsentation af løsningsmuligheder</li><li>Beslutning: go eller no go</li></ul></div>
+          <div class="g-row" role="listitem" style="--s:2;--e:5"><div class="g-head"><span class="g-n">2</span><div><h3>Analyse</h3><span class="g-w">Uge 2–4</span></div></div><div class="g-track"><div class="g-bar"></div></div><ul><li>Kortlægning af det store billede</li><li>Præcisering af opgaven, eventuelt med brainstorm</li><li>Fastlæggelse af formål og succeskriterier</li><li>Dataindsamling</li></ul></div>
+          <div class="g-row" role="listitem" style="--s:4;--e:9"><div class="g-head"><span class="g-n">3</span><div><h3>Data &amp; udbud</h3><span class="g-w">Uge 4–8</span></div></div><div class="g-track"><div class="g-bar"></div></div><ul><li>Konfigurering af data</li><li>Logistikanalyse</li><li>Eventuelt idékatalog og revurdering af mål</li><li>Udbudsmateriale</li></ul></div>
+          <div class="g-row" role="listitem" style="--s:8;--e:13"><div class="g-head"><span class="g-n">4</span><div><h3>Forhandling</h3><span class="g-w">Uge 8–12</span></div></div><div class="g-track"><div class="g-bar"></div></div><ul><li>Benchmarking</li><li>Udvælgelse</li><li>Valg af standarder og målinger</li><li>Planlægning af implementering</li></ul></div>
+          <div class="g-row" role="listitem" style="--s:13;--e:14"><div class="g-head"><span class="g-n">5</span><div><h3>Implementering</h3><span class="g-w">Uge 13</span></div></div><div class="g-track"><div class="g-bar"></div></div><ul><li>Gennemførelse af forberedelserne</li><li>Forandringsledelse og nye arbejdsgange</li><li>Etablering af nye standarder</li><li>Etablering af målinger</li></ul></div>
+          <div class="g-row" role="listitem" style="--s:14;--e:16"><div class="g-head"><span class="g-n">6</span><div><h3>Opfølgning</h3><span class="g-w">Uge 14 og frem</span></div></div><div class="g-track"><div class="g-bar open"></div></div><ul><li>Opfølgning på implementeringsplan</li><li>Opfølgning på resultater</li><li>Stabilisering</li></ul></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div data-view="om-os" hidden>
+    <div class="wrap page-hero">
+      <span class="eyebrow">Om os</span>
+      <h1>Hvem er Ransel Logistik?</h1>
+      <p class="lead">Ransel Logistik er en lager- og logistikvirksomhed, som blev stiftet af Søren Randers i 2013. Sammen med dig vælger vi de rigtige løsninger inden for blandt andet lagersourcing, fragt, dokumenthåndtering, emballering og pakning.</p>
+    </div>
+
+    <div class="wrap about">
+      <div class="about-text">
+        <p>Bag Ransel ligger 32 års erfaring som shipping-, projekt- og logistikchef og, siden 2013, et fast fokus på optimering og udvikling. Vi tror på, at når du har de rigtige logistiske løsninger, kan du bedre fokusere på dine egne styrker og trygt overlade lager, pakning og logistik til os.</p>
+        <h2>En langsigtet vision</h2>
+        <p>Virksomheden skal ikke vokse hurtigere, end at vi selv kan følge detaljerne til dørs, og vores medarbejdere skal føle sig klar til næste skridt. Derfor tog vi først det næste skridt i 2019, da vi flyttede fra Aabenraa til Kiskelund og gik fra 750 m² til 2.200 m². I 2021 kom yderligere 4.300 m² til i Padborg.</p>
+        <p>Vores udvikling er gennemtænkt og velovervejet, og det afspejler sig i de løsninger, vi præsenterer for dig. Vi vil gerne vokse sammen med dig, men vi tænker over hver detalje og giver dig et oplæg, der er realistisk på både kort og lang sigt.</p>
+        <p class="pull">Vi er klar til at tilbyde en løsning, der rummer alt, hvad du har brug for, og sikkert også noget, du endnu ikke er stødt på.</p>
+      </div>
+
+      <aside class="growth" aria-label="Lagerareal over tid">
+        <span class="eyebrow">Lagerareal, m²</span>
+        <div class="gr-row"><div class="gr-lbl"><b>2013</b><span>Aabenraa</span></div><div class="gr-track"><div class="gr-bar" style="--v:750"></div></div><span class="gr-val">750</span></div>
+        <div class="gr-row"><div class="gr-lbl"><b>2019</b><span>Kiskelund</span></div><div class="gr-track"><div class="gr-bar" style="--v:2200"></div></div><span class="gr-val">2.200</span></div>
+        <div class="gr-row"><div class="gr-lbl"><b>2021</b><span>+ Padborg</span></div><div class="gr-track"><div class="gr-bar" style="--v:2200"></div><div class="gr-bar add" style="--v:4300"></div></div><span class="gr-val">6.500</span></div>
+        <p class="note">2021: 2.200 m² i Kiskelund + 4.300 m² i Padborg.</p>
+      </aside>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Holdet</span><h2>Mød os</h2></div></div>
+        <div class="team">
+          <article><span class="avatar" aria-hidden="true">SR</span><div><h3>Søren Randers</h3><p>Økonomi &amp; rådgivning</p><span class="role">Stifter</span></div></article>
+          <article><span class="avatar" aria-hidden="true">SF</span><div><h3>Sebastian Frenander</h3><p>Drift &amp; logistik</p></div></article>
+          <article><span class="avatar" aria-hidden="true">JF</span><div><h3>John Franzen</h3><p>Salg &amp; key account</p></div></article>
+          <article><span class="avatar" aria-hidden="true">MS</span><div><h3>Martin Sørensen</h3><p>Lager</p></div></article>
+          <article><span class="avatar" aria-hidden="true">LW</span><div><h3>Lise Winge-Petersen</h3><p>Administration</p></div></article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="kontakt" style="padding-top:24px">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Kontakt</span>
+        <h2>Ønsker du en uforpligtende snak?</h2>
+        <p class="lead">Udfyld formularen med navn og telefonnummer, så ringer vi dig op hurtigst muligt.</p>
+        <div class="direct">
+          <span class="k">Telefon</span><span>+45 70 60 38 88</span>
+          <span class="k">E-mail</span><span>info@ransel.dk</span>
+          <span class="k">Åbningstider</span><span>Man–tors 8.00–16.00 · Fre 8.00–15.00</span>
+        </div>
+      </div>
+      <form id="cb-form" action="send.php" method="post" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <label for="navn">Navn<input id="navn" name="navn" autocomplete="name" required placeholder="Fx Mette Hansen"></label>
+        <label for="tlf">Telefonnummer<input id="tlf" name="tlf" type="tel" autocomplete="tel" required placeholder="Fx 12 34 56 78"></label>
+        <button class="btn btn-primary" type="submit" style="justify-self:start">Ring mig op</button>
+        <p class="note" id="cb-msg">Vi bruger kun dine oplysninger til at kontakte dig.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#forside"><img class="logo-img" src="img/ransel-logo.svg" alt="Ransel Logistik" width="197" height="40" loading="lazy"></a>
+        <p style="color:var(--muted);margin-top:14px;max-width:34ch">Lagerhotel, transport og rådgivning fra Kiskelund og Padborg ved den dansk-tyske grænse.</p>
+      </div>
+      <div><h4>Navigation</h4><ul><li><a href="#ydelser">Ydelser</a></li><li><a href="#om-os">Om os</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="https://www.linkedin.com/company/ransel-aps/">LinkedIn</a></li></ul></div>
+      <div><h4>Find os</h4><ul><li>Aabenraavej 13–17, 6340 Kruså</li><li>+45 70 60 38 88</li><li>info@ransel.dk</li><li>CVR 35027645</li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Ransel Logistik ApS. Alle rettigheder forbeholdes.</span><a href="#top">Til toppen ↑</a></div>
+  </div>
+</footer>
+
+<script>
+const VIEWS=['forside','ydelser','om-os'];let cur='forside';
+function route(){const h=(location.hash||'').slice(1);
+  if(h==='top'){scrollTo({top:0,behavior:'smooth'});return}
+  if(h==='kontakt'){document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});return}
+  const v=VIEWS.includes(h)?h:'forside';const changed=v!==cur;cur=v;
+  document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
+  document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v));
+  if(changed||h)scrollTo({top:0});}
+addEventListener('hashchange',route);route();
+document.getElementById('cb-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,n=document.getElementById('navn'),t=document.getElementById('tlf'),m=document.getElementById('cb-msg'),btn=f.querySelector('button');
+  if(!n.value.trim()||t.value.replace(/\D/g,'').length<8){m.className='note';m.textContent='Skriv dit navn og et telefonnummer på mindst 8 cifre.';return}
+  btn.disabled=true;m.className='note';m.textContent='Sender …';
+  try{
+    const r=await fetch('send.php',{method:'POST',body:new FormData(f)});
+    if(!r.ok)throw 0;
+    const fn=n.value.trim().split(' ')[0];f.reset();m.className='ok';m.textContent='Tak, '+fn+'. Vi ringer dig op hurtigst muligt.';
+  }catch(_){m.className='note';m.textContent='Beskeden kunne ikke sendes. Ring til os på +45 70 60 38 88 eller skriv til info@ransel.dk.'}
+  finally{btn.disabled=false}
+});
+</script>
+</body>
+</html>
