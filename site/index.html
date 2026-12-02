@@ -59,7 +59,23 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:col
 .btn-primary:hover{filter:brightness(1.07)}
 .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-@media (max-width:760px){.links{display:none}.nav .btn{padding:10px 16px}}
+.nav-end{display:flex;align-items:center;gap:10px}
+.nav-end .btn{white-space:nowrap}
+.burger{display:none;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer}
+.burger:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.burger i{display:flex;flex-direction:column;gap:4px}
+.burger i b{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
+.burger[aria-expanded="true"] i b:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] i b:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i b:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:760px){
+  .links{display:none}.nav .btn{padding:10px 16px}.burger{display:grid}
+  header.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;padding:4px 16px 12px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px -12px rgb(0 0 0/.25)}
+  header.open .links a{padding:14px 0;font-size:1.05rem;color:var(--ink);border-bottom:1px solid var(--line)}
+  header.open .links a:last-child{border-bottom:0}
+  header.open .links a[aria-current]{color:var(--green-ink);font-weight:600}
+}
+@media (max-width:360px){.nav-end .btn{display:none}}
 
 /* Hero */
 .hero{padding-block:72px 48px}
@@ -222,13 +238,16 @@ footer{border-top:1.5px solid var(--ink);padding-block:48px 32px;font-size:.92re
       <img class="logo-img" src="img/ransel-logo.svg" alt="Ransel" width="197" height="40" fetchpriority="high">
       <span class="logo-sub">Logistik ApS</span>
     </a>
-    <nav class="links" aria-label="Hovedmenu">
+    <nav class="links" id="hovedmenu" aria-label="Hovedmenu">
       <a href="#forside" data-nav="forside">Forside</a>
       <a href="#ydelser" data-nav="ydelser">Ydelser</a>
       <a href="#om-os" data-nav="om-os">Om os</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
-    <a class="btn btn-primary" href="#kontakt">Kontakt os</a>
+    <div class="nav-end">
+      <a class="btn btn-primary" href="#kontakt">Kontakt os</a>
+      <button class="burger" type="button" aria-controls="hovedmenu" aria-expanded="false" aria-label="Åbn menu"><i><b></b><b></b><b></b></i></button>
+    </div>
   </div>
 </header>
 
@@ -380,7 +399,7 @@ footer{border-top:1.5px solid var(--ink);padding-block:48px 32px;font-size:.92re
       <div class="wrap">
         <div class="section-head"><div><span class="eyebrow">Holdet</span><h2>Mød os</h2></div></div>
         <div class="team">
-          <article><span class="avatar" aria-hidden="true">SR</span><div><h3>Søren Randers</h3><p>Økonomi &amp; rådgivning</p><span class="role">Stifter</span></div></article>
+          <article><span class="avatar" aria-hidden="true">SR</span><div><h3>Søren Randers</h3><p>Økonomi &amp; rådgivning</p></div></article>
           <article><span class="avatar" aria-hidden="true">SF</span><div><h3>Sebastian Frenander</h3><p>Drift &amp; logistik</p></div></article>
           <article><span class="avatar" aria-hidden="true">JF</span><div><h3>John Franzen</h3><p>Salg &amp; key account</p></div></article>
           <article><span class="avatar" aria-hidden="true">MS</span><div><h3>Martin Sørensen</h3><p>Lager</p></div></article>
@@ -437,6 +456,14 @@ function route(){const h=(location.hash||'').slice(1);
   document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v));
   if(changed||h)scrollTo({top:0});}
 addEventListener('hashchange',route);route();
+(()=>{const hd=document.querySelector('header'),b=hd.querySelector('.burger');
+  const sæt=o=>{hd.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Luk menu':'Åbn menu')};
+  b.addEventListener('click',()=>sæt(!hd.classList.contains('open')));
+  hd.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>sæt(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){sæt(false);b.focus()}});
+  document.addEventListener('click',e=>{if(!hd.contains(e.target))sæt(false)});
+  matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)sæt(false)});
+})();
 document.getElementById('cb-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,n=document.getElementById('navn'),t=document.getElementById('tlf'),m=document.getElementById('cb-msg'),btn=f.querySelector('button');
