@@ -24,14 +24,23 @@ if ($navn === '' || strlen(preg_replace('/\D/', '', $tlf)) < 8) {
     exit('{"ok":false}');
 }
 
+date_default_timezone_set('Europe/Copenhagen');
 $emne = '=?UTF-8?B?' . base64_encode('Ring mig op: ' . $navn) . '?=';
 $tekst = "Ny henvendelse fra ransel.dk\n\n"
        . "Navn: $navn\n"
        . "Telefon: $tlf\n"
        . "Tidspunkt: " . date('d-m-Y H:i') . "\n";
 $headers = "From: Ransel hjemmeside <$afsender>\r\n"
-         . "Content-Type: text/plain; charset=UTF-8";
+         . "MIME-Version: 1.0\r\n"
+         . "Content-Type: text/plain; charset=UTF-8\r\n"
+         . "Content-Transfer-Encoding: 8bit";
 
-$ok = mail($modtager, $emne, $tekst, $headers);
+// -f sætter afsenderen på konvolutten (Return-Path) til vores eget domæne.
+// Uden den bruger webhotellet sin egen adresse, og så afviser Microsoft 365
+// mailen, fordi ransel.dk har DMARC-politikken p=reject.
+$ok = mail($modtager, $emne, $tekst, $headers, '-f' . $afsender);
+if (!$ok) {
+    error_log('send.php: mail() fejlede for henvendelse fra ' . $navn);
+}
 http_response_code($ok ? 200 : 500);
 echo json_encode(['ok' => $ok]);
