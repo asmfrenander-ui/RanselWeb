@@ -29,6 +29,25 @@ jobs:
         with:
           ref: main
 
+      # Skriver nøglerne til Microsoft 365 (Graph) i site/mail-config.php, som send.php bruger.
+      # Filen ligger aldrig i git. Mangler secrets, sender formularen med webhotellets mail().
+      - name: Lav mail-konfiguration
+        if: ${{ env.FTP_SERVER != '' }}
+        env:
+          M365_TENANT_ID: ${{ secrets.M365_TENANT_ID }}
+          M365_CLIENT_ID: ${{ secrets.M365_CLIENT_ID }}
+          M365_CLIENT_SECRET: ${{ secrets.M365_CLIENT_SECRET }}
+          M365_SENDER: ${{ vars.M365_SENDER || 'info@ransel.dk' }}
+        run: |
+          for f in site/*.php; do php -l "$f"; done
+          if [ -n "$M365_CLIENT_SECRET" ]; then
+            php -r 'file_put_contents("site/mail-config.php", "<?php\nreturn " . var_export(["tenant" => getenv("M365_TENANT_ID"), "client" => getenv("M365_CLIENT_ID"), "secret" => getenv("M365_CLIENT_SECRET"), "sender" => getenv("M365_SENDER")], true) . ";\n");'
+            php -l site/mail-config.php
+            echo "mail-config.php oprettet (afsender: $M365_SENDER)"
+          else
+            echo "::notice::M365-secrets mangler: formularen bruger webhotellets mail()."
+          fi
+
       - name: Upload via FTP
         id: upload
         if: ${{ env.FTP_SERVER != '' }}

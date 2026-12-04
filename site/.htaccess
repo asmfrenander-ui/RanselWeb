@@ -4,8 +4,9 @@ Options -Indexes
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# Skjul upload-værktøjets statusfil
+# Skjul upload-værktøjets statusfil og mail-nøglerne
 RewriteRule ^\.ftp-deploy-sync-state\.json$ - [F,L]
+RewriteRule ^mail-config\.php$ - [F,L]
 
 # Gamle WordPress-adresser (fx /kontakt/, /wp-login.php) sendes til forsiden
 RewriteCond %{REQUEST_FILENAME} !-f
